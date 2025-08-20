@@ -531,16 +531,12 @@ impl Sha256 {
 
 			let mut lo_word = 0u32;
 			for j in 0..4 {
-				if byte_start + j < padded_message_bytes.len() {
-					lo_word |= (padded_message_bytes[byte_start + j] as u32) << (24 - j * 8);
-				}
+				lo_word |= (padded_message_bytes[byte_start + j] as u32) << (24 - j * 8);
 			}
 
 			let mut hi_word = 0u32;
 			for j in 4..8 {
-				if byte_start + j < padded_message_bytes.len() {
-					hi_word |= (padded_message_bytes[byte_start + j] as u32) << (24 - (j - 4) * 8);
-				}
+				hi_word |= (padded_message_bytes[byte_start + j] as u32) << (24 - (j - 4) * 8);
 			}
 
 			let word = (lo_word as u64) ^ ((hi_word as u64) << 32);
@@ -968,7 +964,7 @@ mod tests {
 			}
 		}
 
-		assert_eq!(&le_bytes[..32], &hash);
+		assert_eq!(&le_bytes, &hash);
 	}
 
 	#[test]
